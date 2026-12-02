@@ -92,6 +92,11 @@ func _ready() -> void:
 			_huds.append(hud)
 	set_hud_entry("fps", "FPS -")   # zuerst gesetzt, steht oben
 	set_hud_entry("color", "X/A: new color")
+	var sketch := get_node_or_null("/root/SketchManager")   # optionales Modul modul_sketch
+	if sketch != null:
+		for hand_name in ["LeftHand", "RightHand"]:
+			if has_node(hand_name):
+				sketch.attach_hand(get_node(hand_name), self)
 	if SitusSettings.get_jump_enabled():
 		_update_jump_hud()
 
@@ -334,6 +339,9 @@ func _detect_jump(delta: float) -> void:
 
 
 func _do_locomotion(delta: float) -> void:
+	# Mit dem Sketch-Modul gehört der Stick der Strichstärke. Fliegen und Drehen sind geparkt.
+	if has_node("/root/SketchManager"):
+		return
 	# Im Multiplayer (mit Server verbunden): KEINE Thumbstick-Bewegung erlaubt!
 	# Verhindert Virtual/Physical Offset in Co-located VR – Besucher bewegen sich rein physisch.
 	# Nur im Offline- / Standalone-Modus für Einzelnutzer aktiv.
