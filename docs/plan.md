@@ -46,7 +46,7 @@ Siehe `Spatial_Insights/docs/plan.md`. Davon hängen hier ab:
 
 - [x] **Server automatisch im LAN finden** (2026-11-25): `networking/server_discovery.gd`, Client sendet Broadcast auf UDP 7778, Server antwortet. Setting *Network → Discovery*, feste IP als Vorzug und Rückfall. Am PC getestet, auf der Brille noch zu prüfen.
 - [ ] **Serverauswahl in VR** (nächste Aufgabe 2026-12-02): gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen, **letzten Server merken** und beim nächsten Start bevorzugen (z. B. in `user://`).
-- [ ] **Physischen Raum neu einmessen** (nächste Aufgabe): Ausrichtung zum echten Raum, siehe `docs/plan_marker_ausrichtung.md` und das Raum-Menü in Spatial Insights.
+- [ ] **Physischen Raum neu einmessen** (rein physische Aufgabe, kein Code). Marker-Ausrichtung: `docs/plan_marker_ausrichtung.md`, später.
 - [ ] **Elevator** (nächste Aufgabe): Alternative oder Variante zum Super Jump (`player/jump_boost.gd`, Settings `jump/*`). Bedienung und Verhalten noch festzulegen.
 - [x] **Sprung freischaltbar** (Long-Press auf X/A, HUD am Controller als Szene). Auf der Brille bestätigt. Y/B ist die Spielerfarbe. `touch` reagiert schon auf einen aufliegenden Daumen.
 - [ ] Pico 4 Ultimate: Export-Preset und Plugin-Support (Vendors-Plugin).
