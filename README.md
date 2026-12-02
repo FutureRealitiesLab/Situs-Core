@@ -20,6 +20,8 @@ Situs Core ist ein Godot-Plugin (`addons/situs_core/`), das in beliebige Projekt
 - Spieler: XR-Player (Thumbstick-Bewegung, Walk-Area) und FPS-Player (Desktop)
 - Avatare: Remote-Avatare mit Varianten (Dynamic Cone, Box, Capsule, Sphere, Ghost)
   - Dynamic Cone: Schleppe und Farbverlauf nach dem Vorbild von Spatial Encounters, siehe [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)
+- Serversuche im LAN (Broadcast): der erste gefundene Server gewinnt, die feste Server-IP ist nur der Rückfall
+- Controller-Interface (HUD) für den eigenen Spieler, Super Jump nur nach Freischalten (X/A halten)
 - Fade-Übergang zwischen Szenen, Server-HUD, Netzwerk-Diagnose (Tab)
 - Ohne Module läuft **eine** Szene (`situs_core/default_scene`, Standard: `templates/team_scene.tscn`)
 
@@ -31,6 +33,8 @@ Das Plugin registriert ihre Autoloads automatisch.
 | Modul | Zweck |
 |-------|-------|
 | [`modul_scene_loop`](addons/situs_core/modules/modul_scene_loop/README.md) | Mehrere Szenen nacheinander abspielen: Registry, Timer, Auto-Wechsel, Standalone-Navigation |
+
+| [`modul_sketch`](addons/situs_core/modules/modul_sketch/README.md) | Gemeinsames Zeichnen im Raum: Trigger zeichnet in der Spielerfarbe, Grip löscht, Server hält den Bestand (Late Join) |
 
 Weitere Module folgen.
 
@@ -96,7 +100,9 @@ Kurz: Godot 4.7.2 installieren, `tools/setup_android.ps1` ausführen, Projekt ö
 
 ## Steuerung
 
-**VR-Controller (HTC):** A/X Standalone aktivieren · B/Y nächste Szene (Szenen-Modul) · Thumbstick Y Bewegung · Thumbstick X Drehung
+**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B neue Spielerfarbe · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
+
+Die Anzeige an den Controllern (FPS, Super Jump, Farbe, Strichstärke, rote Warnung) und der Stab sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud`, `Warning` je Hand). Lage, Drehung und Text stellt man im 3D-Editor ein, `hand_hud.gd` ersetzt zur Laufzeit nur den Text. Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
 
 **FPS-Desktop:** WASD/Pfeile Bewegung · Maus Umsehen · Leertaste Springen · Q/E Szene zurück/vor (Szenen-Modul) · ESC Maus freigeben · Tab Netzwerk-Diagnose
 
@@ -114,6 +120,7 @@ addons/situs_core/
   templates/                ← scene_hooks.gd, team_scene.tscn (kopieren)
   modules/
     modul_scene_loop/       ← optionales Modul
+    modul_sketch/           ← optionales Modul (gemeinsames Zeichnen)
 docs/                       ← INSTALL.md, plan.md, Migrationsplan, Marker-Ausrichtung
 tools/setup_android.ps1     ← richtet einen Rechner für den Android-Export ein
 project.godot               ← Demo-Host

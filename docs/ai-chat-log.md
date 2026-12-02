@@ -41,3 +41,11 @@ Zusammenfassungen der Arbeitssitzungen mit Claude: was besprochen, entschieden u
 **Erreicht:** Plan- und Statusdateien aktualisiert, Hinweis zur Server-IP in README und INSTALL.
 
 **Offen:** siehe [plan.md](plan.md): Tests mit 4 und 8 Brillen, Rotationsvorzeichen, Avatar-Verbesserungen, Module für Greifen und Sketching.
+
+## 2026-12-02: Interface, Sketching, Serversuche (aus Spatial Insights)
+
+**Erreicht:** Controller-Interface als Nodes in `xr_player.tscn` (Stab, `Hud`, `Warning`), Super Jump nur nach Freischalten (X/A halten), neue Farbe auf Y/B, Modul `modul_sketch` (Band-Shader, ENet-Kanal 2, Late Join, Löschen mit Grip), Serversuche nimmt den ersten Treffer, Avatar-Ringe doppelseitig. Mehrere Brillentests mit einer Brille.
+
+**Regel:** Szenen werden nur in Situs-Core bearbeitet, die Kopie im Subtree gehört dem `git subtree pull`.
+
+**Offen:** Test mit mehreren Brillen, Push, Serverliste in VR.

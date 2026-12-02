@@ -4,6 +4,14 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Versionen 
 
 ## [Unreleased]
 
+### Phase 1 (2026-12-02)
+- **Modul `modul_sketch`:** gemeinsames Zeichnen. Trigger zeichnet in der Spielerfarbe (beide Hände), Stick links/rechts ändert die Strichstärke auch während des Strichs (2 bis 50 mm), der berührte Strich wird rot, Grip löscht ihn für alle, Server-Button *Delete all sketches*. Band-Shader (unbeleuchtet), ENet-Kanal 2, Late Join, Codec mit 7 Byte je Punkt, Obergrenze `situs_core/sketch/max_points`.
+- **Interface als Szene:** Stab (`ControllerMesh`, beide Hände exakt 12°), `Hud` und `Warning` je Hand in `xr_player.tscn`, im 3D-Editor einstellbar. Das Zeichenwerkzeug liest Lage und Größe des Stabs von dort. Die Kugel (Strichstärke) sitzt mit der Mitte Radius plus 1 cm vor dem Stabende.
+- **Tasten getauscht:** X/A = Super Jump (Standard `ax_touch`, Long-Press, Sprung selbst nur körperlich), Y/B = neue Spielerfarbe (`by_touch`). HUD-Texte angepasst. Eigene Werte im Setting *Jump → Button* gelten weiter.
+- Rote Warnzeile am Controller, solange Super Jump an ist (zeilenweise umbrochen).
+- Serversuche: der erste gefundene Server gewinnt, die feste IP nur als Rückfall. Die Verbindungstafel zeigt während der Suche "Searching for server ...".
+- Avatar-Ringe doppelseitig (`CULL_DISABLED` für alle Ringe).
+
 ### Hinzugefügt
 - Server-HUD zeigt die Spielerfarbe je Client als Farbblock statt als Hex-Wert.
 - Controller-HUD zeigt die geglättete Bildrate. `set_hud_entry()` für Projekteinträge.

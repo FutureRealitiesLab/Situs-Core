@@ -1,6 +1,6 @@
 # Situs Core: Plan und TODO
 
-Stand 2026-10-30. Version im Repo: 1.1.0 (noch nicht getaggt).
+Stand 2026-12-02. Version im Repo: 1.1.0 (noch nicht getaggt). Phase 1 (Interface, Sketching, Serversuche) ist umgesetzt, lokal committet und noch nicht gepusht.
 
 **Meilenstein 2026-10-30:** In Spatial_Insights läuft Situs Core auf den Brillen im Netzwerk. Ein Server verteilt MATLAB-Daten, die Brille verbindet sich über die konfigurierte Server-IP und sieht die zweite Brille.
 
@@ -46,7 +46,7 @@ Siehe `Spatial_Insights/docs/plan.md`. Davon hängen hier ab:
 
 - [x] **Server automatisch im LAN finden** (2026-11-25): `networking/server_discovery.gd`, Client sendet Broadcast auf UDP 7778, Server antwortet. Setting *Network → Discovery*, feste IP als Vorzug und Rückfall. Am PC getestet, auf der Brille noch zu prüfen.
 - [ ] **Serverauswahl in VR:** gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen.
-- [x] **Sprung freischaltbar** (Long-Press, HUD am Controller). Auf der Brille testen: HUD-Lage und Haltedauer; `by_touch` reagiert schon auf einen aufliegenden Daumen.
+- [x] **Sprung freischaltbar** (Long-Press auf X/A, HUD am Controller als Szene). Auf der Brille bestätigt. Y/B ist die Spielerfarbe. `touch` reagiert schon auf einen aufliegenden Daumen.
 - [ ] Pico 4 Ultimate: Export-Preset und Plugin-Support (Vendors-Plugin).
 - [ ] Marker-Ausrichtung der Brillen (`docs/plan_marker_ausrichtung.md`).
 
@@ -89,7 +89,7 @@ Plan und Logik: `Spatial_Insights/docs/plan_pc_versionen.md`.
 Beide sind eigene Module unter `addons/situs_core/modules/` und brauchen Controller-Posen aus dem Avatar-Paket. Ansätze existieren in anderen Projekten.
 
 - [ ] **Objekte greifen, skalieren, rotieren, repositionieren** (zuerst die Simulationskörper aus Spatial_Insights). Zustand muss für alle Brillen synchron sein.
-- [ ] **Kollaboratives Sketching:** gemeinsam im Raum zeichnen, Striche an alle Brillen verteilen, Late Join.
+- [x] **Kollaboratives Sketching** (2026-12-02, `modul_sketch`): Zeichnen, Verteilen, Late Join, Löschen. Mit einer Brille getestet. Offen: Test mit mehreren Brillen, Framerate bei vielen Strichen, Speichern (mit dem Buffer-File).
 
 ### Branches
 
