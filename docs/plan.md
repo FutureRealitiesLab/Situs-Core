@@ -32,8 +32,8 @@ Siehe `Spatial_Insights/docs/plan.md`. Davon hängen hier ab:
 ### Setup und Dokumentation
 
 - [ ] `tools/setup_android.ps1` auf einem frischen Rechner komplett durchlaufen lassen.
-- [ ] Das Skript nur an einer Stelle pflegen. Aktuell gibt es Kopien in Situs und in Spatial_Insights. Idee: Kopie im Plugin, Projekte rufen sie auf.
-- [ ] Neue, kurze Architekturbeschreibung für Situs schreiben (Autoloads, Netzwerk, Szenen-Hooks, Settings, Module). Die alten HI-III-Anleitungen sind entfernt.
+- [ ] Das Skript nur an einer Stelle pflegen. Die Fassung in Spatial_Insights ist neuer (gemeinsamer Debug-Keystore `tools/debug.keystore`), die Situs-Fassung erzeugt noch einen eigenen Schlüssel. Aktuell gibt es Kopien in Situs und in Spatial_Insights. Idee: Kopie im Plugin, Projekte rufen sie auf.
+- [x] Kurze Architekturbeschreibung für Situs: `docs/ARCHITECTURE.md` (2026-12-02).
 
 ### Neue Module und Funktionen
 

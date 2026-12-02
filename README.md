@@ -90,6 +90,10 @@ Das Plugin legt im Editor unter *Project Settings → Situs Core* diese Felder a
 - **Andere IP nur für die APK:** Bei der Einstellung *Override For…* → `android` wählen. Dann gilt im Editor weiter der Standardwert.
 - **Spielfläche:** Sie begrenzt die Bewegung (Thumbstick und FPS) und wird aus Breite und Länge erzeugt. Szenen lesen die Werte über `SitusSettings` (`addons/situs_core/core/situs_settings.gd`, z. B. `get_room_size()`).
 
+## Architektur
+
+Autoloads, Rollen, Netzkanäle, Interface als Szene, Module und Subtree-Ablauf: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
 ## Installation und Konfiguration
 
 Einrichtung auf einem neuen Rechner (Godot, Android-Export, Brille) und was das Setup-Skript installiert: **[docs/INSTALL.md](docs/INSTALL.md)**.
