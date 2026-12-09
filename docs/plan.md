@@ -45,7 +45,10 @@ Siehe `Spatial_Insights/docs/plan.md`. Davon hängen hier ab:
 ### Hardware
 
 - [x] **Server automatisch im LAN finden** (2026-11-25): `networking/server_discovery.gd`, Client sendet Broadcast auf UDP 7778, Server antwortet. Setting *Network → Discovery*, feste IP als Vorzug und Rückfall. Am PC getestet, auf der Brille noch zu prüfen.
-- [x] **Serverauswahl in VR** (nächste Aufgabe 2026-12-02): gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen, **letzten Server merken** und beim nächsten Start bevorzugen (z. B. in `user://`).
+- [x] **Serverauswahl in VR** (umgesetzt 2026-12-09, ungetestet; Aufgabe vom 2026-12-02): gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen, **letzten Server merken** und beim nächsten Start bevorzugen (z. B. in `user://`).
+- [ ] **Interface überarbeiten** (nächste Aufgabe 2026-12-09): Controller-HUD (`xr_player.tscn`, `hand_hud.gd`) und PC-Startmenü einheitlich und übersichtlich gestalten. Zeilen: FPS, Farbe, Server, Passthrough, Super Jump, Strichstärke, Warnung. Zuerst klären, was dauerhaft und was nur auf Abruf sichtbar sein soll.
+- [ ] **Serverauswahl und Passthrough auf der Brille testen** (APK 1.261209.7): Serverliste mit zwei Servern, Wechsel per Y/B lang, gemerkter Server; Passthrough per Grip lang (`XR_HTC_passthrough`, Einstellung im Projekt). Beides umgesetzt, nicht getestet.
+- [ ] **Deckkraft auf Flächen:** Das Alpha des Farbverlaufs wirkt nur in Volumen und Schnitten, Höhen- und 2D-Flächen haben Sortierfehler (Versuche und Ideen in `Spatial_Insights/docs/ARCHITECTURE.md`, Abschnitt Alpha und Transparenz). Liegt im Projekt, nicht im Core.
 - [ ] **Physischen Raum neu einmessen** (rein physische Aufgabe, kein Code). Marker-Ausrichtung: `docs/plan_marker_ausrichtung.md`, später.
 - [ ] **Elevator** (nächste Aufgabe): Alternative oder Variante zum Super Jump (`player/jump_boost.gd`, Settings `jump/*`). Bedienung und Verhalten noch festzulegen.
 - [x] **Sprung freischaltbar** (Long-Press auf X/A, HUD am Controller als Szene). Auf der Brille bestätigt. Y/B ist die Spielerfarbe. `touch` reagiert schon auf einen aufliegenden Daumen.

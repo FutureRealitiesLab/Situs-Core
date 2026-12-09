@@ -15,12 +15,13 @@ Situs Core ist ein Godot-Plugin (`addons/situs_core/`), das in beliebige Projekt
 
 ## Was der Core kann
 
-- Startmenü: Server, Spieler (First Person), XR-Client (automatisch, wenn OpenXR läuft)
+- Startmenü am PC: CLIENT, SERVER (mit Servername), SERVER + CLIENT (immer offen fürs LAN), XR-Client automatisch, wenn OpenXR läuft
 - Netzwerk: ENet-Relay, Spieler-Positionen, Farben, automatischer Reconnect
 - Spieler: XR-Player (Thumbstick-Bewegung, Walk-Area) und FPS-Player (Desktop)
 - Avatare: Remote-Avatare mit Varianten (Dynamic Cone, Box, Capsule, Sphere, Ghost)
   - Dynamic Cone: Schleppe und Farbverlauf nach dem Vorbild von Spatial Encounters, siehe [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)
-- Serversuche im LAN (Broadcast): der erste gefundene Server gewinnt, die feste Server-IP ist nur der Rückfall
+- Mehrere Server im LAN: dauerhafte Serversuche (Broadcast), Liste im Controller-Interface, Y/B lange halten wechselt, der zuletzt gewählte Server wird gemerkt, die feste Server-IP ist nur der Rückfall
+- Passthrough pro Brille (Grip lange halten, Alpha-Blend, Test)
 - Controller-Interface (HUD) für den eigenen Spieler, Super Jump nur nach Freischalten (X/A halten)
 - Fade-Übergang zwischen Szenen, Server-HUD, Netzwerk-Diagnose (Tab)
 - Ohne Module läuft **eine** Szene (`situs_core/default_scene`, Standard: `templates/team_scene.tscn`)
@@ -87,6 +88,8 @@ Das Plugin legt im Editor unter *Project Settings → Situs Core* diese Felder a
 
 - **Server-IP für Brillen:** Der Standard `127.0.0.1` zeigt auf die Brille selbst. Vor dem Export die LAN-IP des Server-PCs eintragen, sonst meldet die Brille „keine Verbindung“.
 - **Rotation:** Sie wird auf den XR-Ursprung angewendet, nicht auf die Szenen. Alle Szenen passen sich automatisch an. Damit lässt sich die Ausrichtung des Raums korrigieren, ohne die Brillen neu auszurichten. Ein Wert gilt für alle Brillen.
+- **Servername und gemerkter Server:** Der Name wird beim Start des Servers im Menü eingegeben (Feld "Server name") oder per `--name=<Name>` übergeben, leer = Rechnername. Die Brille merkt den zuletzt gewählten Server in `user://situs_servers.cfg` (kein Project Setting).
+- **Passthrough:** Braucht im Projekt `xr/openxr/extensions/htc/passthrough=true` (Vendors-Plugin, `XR_HTC_passthrough`) und einen Export mit dem Khronos-Loader.
 - **Andere IP nur für die APK:** Bei der Einstellung *Override For…* → `android` wählen. Dann gilt im Editor weiter der Standardwert.
 - **Spielfläche:** Sie begrenzt die Bewegung (Thumbstick und FPS) und wird aus Breite und Länge erzeugt. Szenen lesen die Werte über `SitusSettings` (`addons/situs_core/core/situs_settings.gd`, z. B. `get_room_size()`).
 
@@ -100,13 +103,13 @@ Einrichtung auf einem neuen Rechner (Godot, Android-Export, Brille) und was das 
 
 Kurz: Godot 4.7.2 installieren, `tools/setup_android.ps1` ausführen, Projekt öffnen, F5. Für die Brille zusätzlich Server-IP setzen und die APK exportieren (Preset „Android – HTC Focus 3“, gilt auch für Focus Vision).
 
-**Lokal testen:** F5, *Als Server starten*. Zweite Instanz (*Debug → Run Multiple Instances*): *Als Spieler starten (First Person)*.
+**Lokal testen:** F5, *SERVER*. Zweite Instanz (*Debug → Run Multiple Instances*): *CLIENT*. Oder *SERVER + CLIENT* in einer Instanz.
 
 ## Steuerung
 
-**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B antippen neue Spielerfarbe, lange halten nächster Server · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
+**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B antippen neue Spielerfarbe, lange halten nächster Server · Grip lange halten Passthrough an/aus (mit `modul_sketch` löscht Grip außerdem den berührten Strich) · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
 
-Die Anzeige an den Controllern (FPS, Super Jump, Farbe, Strichstärke, rote Warnung) und der Stab sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud`, `Warning` je Hand). Lage, Drehung und Text stellt man im 3D-Editor ein, `hand_hud.gd` ersetzt zur Laufzeit nur den Text. Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
+Die Anzeige an den Controllern (FPS, Farbe, Server, Passthrough, Super Jump, Strichstärke, rote Warnung) und der Stab sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud`, `Warning` je Hand). Lage, Drehung und Text stellt man im 3D-Editor ein, `hand_hud.gd` ersetzt zur Laufzeit nur den Text. Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
 
 **FPS-Desktop:** WASD/Pfeile Bewegung · Maus Umsehen · Leertaste Springen · Q/E Szene zurück/vor (Szenen-Modul) · ESC Maus freigeben · Tab Netzwerk-Diagnose
 

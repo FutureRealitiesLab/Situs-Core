@@ -53,3 +53,7 @@ Zusammenfassungen der Arbeitssitzungen mit Claude: was besprochen, entschieden u
 ## 2026-12-09: Serverauswahl
 
 Mehrere Server im LAN: Controller-Interface zeigt alle Server (Name, IP), Y/B lange halten wechselt zum nächsten, die Wahl wird in user://situs_servers.cfg gemerkt. Servername beim Serverstart. PC-Startmenü aufgeräumt (CLIENT, SERVER, SERVER + CLIENT). APK 1.261202.12 exportiert, **auf der Brille und mit zwei Servern noch ungetestet**.
+
+## 2026-12-09: Passthrough und Doku
+
+`xr_player.gd`: Passthrough pro Brille per Grip lange halten (Alpha-Blend, sonst Additiv, `transparent_bg`, WorldEnvironment auf Clear Color). Die Vive Focus Vision bietet den Modus nur mit aktiviertem `XR_HTC_passthrough` im Vendors-Plugin an (Projekt-Setting `xr/openxr/extensions/htc/passthrough`). Doku zu Serverauswahl und Passthrough ergänzt. **Nächster Schritt laut Plan: Interface überarbeiten.** Ungetestet auf der Brille.
