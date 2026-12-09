@@ -45,7 +45,7 @@ Siehe `Spatial_Insights/docs/plan.md`. Davon hängen hier ab:
 ### Hardware
 
 - [x] **Server automatisch im LAN finden** (2026-11-25): `networking/server_discovery.gd`, Client sendet Broadcast auf UDP 7778, Server antwortet. Setting *Network → Discovery*, feste IP als Vorzug und Rückfall. Am PC getestet, auf der Brille noch zu prüfen.
-- [ ] **Serverauswahl in VR** (nächste Aufgabe 2026-12-02): gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen, **letzten Server merken** und beim nächsten Start bevorzugen (z. B. in `user://`).
+- [x] **Serverauswahl in VR** (nächste Aufgabe 2026-12-02): gefundene Server (`NetworkManager.found_servers()`) als Liste anzeigen und per Controller auswählen, **letzten Server merken** und beim nächsten Start bevorzugen (z. B. in `user://`).
 - [ ] **Physischen Raum neu einmessen** (rein physische Aufgabe, kein Code). Marker-Ausrichtung: `docs/plan_marker_ausrichtung.md`, später.
 - [ ] **Elevator** (nächste Aufgabe): Alternative oder Variante zum Super Jump (`player/jump_boost.gd`, Settings `jump/*`). Bedienung und Verhalten noch festzulegen.
 - [x] **Sprung freischaltbar** (Long-Press auf X/A, HUD am Controller als Szene). Auf der Brille bestätigt. Y/B ist die Spielerfarbe. `touch` reagiert schon auf einen aufliegenden Daumen.
@@ -80,8 +80,8 @@ Stand 2026-10-30: Kopfkugel mit Brillen-Würfel, Controller als Quader in Spiele
 Plan und Logik: `Spatial_Insights/docs/plan_pc_versionen.md`.
 
 - [x] Boost-Sprung auf Leertaste für den FPS-Spieler (gemeinsame Komponente `player/jump_boost.gd`). Ungetestet.
-- [x] Startmenü am PC: IP-Feld mit Merken, *Als Spieler lokal*, *Einzelspieler*, Häkchen *Für andere im LAN öffnen*. Ungetestet.
-- [x] Startparameter `--server [--local]`, `--client=<IP>`, `--solo [--lan]`. Ungetestet.
+- [x] Startmenü am PC: CLIENT, SERVER, SERVER + CLIENT (immer LAN), Servername-Feld, Titel Spatial Insights. Ungetestet.
+- [x] Startparameter `--server [--local] [--name=<Name>]`, `--client=<IP>`, `--solo`. Ungetestet.
 - [x] Server lokal gebunden (`GameState.local_only`). Ungetestet.
 - [ ] Test PC: Einzelspieler startet Server minimiert und verbindet, Sprung auf Leertaste, Beenden schließt den Server-Prozess, PC-Client und Brille sehen sich.
 - [ ] Automatische Server-Suche im LAN (siehe Hardware).

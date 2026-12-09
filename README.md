@@ -104,7 +104,7 @@ Kurz: Godot 4.7.2 installieren, `tools/setup_android.ps1` ausführen, Projekt ö
 
 ## Steuerung
 
-**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B neue Spielerfarbe · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
+**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B antippen neue Spielerfarbe, lange halten nächster Server · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
 
 Die Anzeige an den Controllern (FPS, Super Jump, Farbe, Strichstärke, rote Warnung) und der Stab sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud`, `Warning` je Hand). Lage, Drehung und Text stellt man im 3D-Editor ein, `hand_hud.gd` ersetzt zur Laufzeit nur den Text. Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
 

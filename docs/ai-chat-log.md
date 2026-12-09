@@ -49,3 +49,7 @@ Zusammenfassungen der Arbeitssitzungen mit Claude: was besprochen, entschieden u
 **Regel:** Szenen werden nur in Situs-Core bearbeitet, die Kopie im Subtree gehört dem `git subtree pull`.
 
 **Offen:** Test mit mehreren Brillen, Push, Serverliste in VR.
+
+## 2026-12-09: Serverauswahl
+
+Mehrere Server im LAN: Controller-Interface zeigt alle Server (Name, IP), Y/B lange halten wechselt zum nächsten, die Wahl wird in user://situs_servers.cfg gemerkt. Servername beim Serverstart. PC-Startmenü aufgeräumt (CLIENT, SERVER, SERVER + CLIENT). APK 1.261202.12 exportiert, **auf der Brille und mit zwei Servern noch ungetestet**.

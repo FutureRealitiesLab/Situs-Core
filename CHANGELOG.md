@@ -4,6 +4,11 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Versionen 
 
 ## [Unreleased]
 
+### Serverauswahl (2026-12-09)
+- `NetworkManager`: `server_list()`, `select_server()`, `switch_to_next_server()`, Signal `servers_changed`, `server_name`, gemerkter Server in `user://situs_servers.cfg`. `ServerDiscovery` sucht dauerhaft (langsam nach dem Verbinden), Server ohne Antwort fallen nach 7 s aus der Liste, Antwort enthält `own_name`.
+- `xr_player`: HUD-Zeile "Server (hold Y/B to select)" an beiden Controllern, Y/B lang = nächster Server, kurz = neue Farbe (beim Loslassen).
+- Startmenü: CLIENT / SERVER / SERVER + CLIENT, Servername-Feld, Argumente `--server [--local] [--name=<Name>]`, `--client=<IP>`, `--solo` (`--lan` entfällt).
+
 ### Phase 1 (2026-12-02)
 - **Modul `modul_sketch`:** gemeinsames Zeichnen. Trigger zeichnet in der Spielerfarbe (beide Hände), Stick links/rechts ändert die Strichstärke auch während des Strichs (2 bis 50 mm), der berührte Strich wird rot, Grip löscht ihn für alle, Server-Button *Delete all sketches*. Band-Shader (unbeleuchtet), ENet-Kanal 2, Late Join, Codec mit 7 Byte je Punkt, Obergrenze `situs_core/sketch/max_points`.
 - **Interface als Szene:** Stab (`ControllerMesh`, beide Hände exakt 12°), `Hud` und `Warning` je Hand in `xr_player.tscn`, im 3D-Editor einstellbar. Das Zeichenwerkzeug liest Lage und Größe des Stabs von dort. Die Kugel (Strichstärke) sitzt mit der Mitte Radius plus 1 cm vor dem Stabende.
