@@ -4,6 +4,9 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Versionen 
 
 ## [Unreleased]
 
+### Passthrough sperrt Super Jump (2026-12-09)
+- Bei aktivem Passthrough erkennt `xr_player.gd` keinen Sprung (Hocke, Hochspringen), das HUD zeigt "SUPER JUMP blocked" und die rote Warnung entfällt.
+
 ### Serverauswahl (2026-12-09)
 - `NetworkManager`: `server_list()`, `select_server()`, `switch_to_next_server()`, Signal `servers_changed`, `server_name`, gemerkter Server in `user://situs_servers.cfg`. `ServerDiscovery` sucht dauerhaft (langsam nach dem Verbinden), Server ohne Antwort fallen nach 7 s aus der Liste, Antwort enthält `own_name`.
 - `xr_player`: HUD-Zeile "Server (hold Y/B to select)" an beiden Controllern, Y/B lang = nächster Server, kurz = neue Farbe (beim Loslassen).
