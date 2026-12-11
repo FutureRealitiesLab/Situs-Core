@@ -107,9 +107,9 @@ Kurz: Godot 4.7.2 installieren, `tools/setup_android.ps1` ausführen, Projekt ö
 
 ## Steuerung
 
-**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server) · X/A lange halten Super Jump ein und aus · Y/B antippen neue Spielerfarbe, lange halten nächster Server · Grip lange halten Passthrough an/aus (mit `modul_sketch` löscht Grip außerdem den berührten Strich) · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
+**VR-Controller (HTC):** Trigger Standalone aktivieren (nur ohne Server und mit Setting *Standalone → Enabled*, Standard aus) · X/A lange halten Super Jump ein und aus · Y/B antippen neue Spielerfarbe, lange halten nächster Server · Grip lange halten Passthrough an/aus (mit `modul_sketch` löscht Grip außerdem den berührten Strich) · Thumbstick Y Bewegung · Thumbstick X Drehung. Mit `modul_sketch`: Trigger zeichnen, Stick links/rechts Strichstärke, Grip Strich löschen (Stick-Bewegung und Drehung sind dann geparkt).
 
-Die Anzeige an den Controllern (FPS, Farbe, Server, Passthrough, Super Jump, Strichstärke, rote Warnung) und der Stab sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud`, `Warning` je Hand). Lage, Drehung und Text stellt man im 3D-Editor ein, `hand_hud.gd` ersetzt zur Laufzeit nur den Text. Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
+Das Interface an den Controllern (`player/hand_hud.gd`) ist reiner Text mit Rahmen auf festem Raster: Display (Warnungen, Hinweise, Meldungen), FPS, Status, Magic, Farbe, Strichstärke, Super Jump, Passthrough, Server. Es klappt seitlich vom Stab auf, sobald man es zu sich dreht. Stab und Interface sind Nodes in `player/xr_player.tscn` (`ControllerMesh`, `Hud` je Hand). Lage und Drehung stellt man im 3D-Editor ein, dort ist es mit Beispieldaten aufgeklappt zu sehen. Layout und API: [docs/plan_controller_hud.md](docs/plan_controller_hud.md). Szene nur in diesem Repo bearbeiten, nicht in der Kopie eines Projekts (der nächste `git subtree pull` überschreibt sie).
 
 **FPS-Desktop:** WASD/Pfeile Bewegung · Maus Umsehen · Leertaste Springen · Q/E Szene zurück/vor (Szenen-Modul) · ESC Maus freigeben · Tab Netzwerk-Diagnose
 

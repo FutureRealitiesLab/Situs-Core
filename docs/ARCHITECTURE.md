@@ -41,15 +41,15 @@ Das Plugin trägt sie ein, Module nur, wenn ihr Ordner existiert und `situs_core
 
 ## Rollen und Netz
 
-- **Server** (PC, Peer-ID 1), **Client** (Brille per OpenXR automatisch, PC-Spieler), **Standalone** (Brille ohne Server, nur per Trigger).
+- **Server** (PC, Peer-ID 1), **Client** (Brille per OpenXR automatisch, PC-Spieler), **Standalone** (Brille ohne Server, nur per Trigger und nur mit Setting `standalone/enabled`, Standard aus).
 - Transport ENet auf UDP 7777. **Kanäle:** 0 Posen und Standard-RPCs, 1 Simulationsdaten (Projekt-Modul `modul_data_channel`), 2 Skizzen (`modul_sketch`).
 - **Serversuche und Serverauswahl:** Client sendet Broadcast auf UDP 7778, der Server antwortet mit Namen, Port und Projekt (`server_discovery.gd`). Die Suche läuft dauerhaft (nach dem Verbinden alle 2 s), Server ohne Antwort fallen nach 7 s aus der Liste (`servers_changed`). `NetworkManager.server_list()` liefert die Liste, `select_server()` und `switch_to_next_server()` wechseln (Verbindung wird getrennt und neu aufgebaut). Beim Start gilt: gemerkter Server (`user://situs_servers.cfg`), wenn er antwortet, sonst der erste gefundene, die feste IP (`situs_core/network/server_ip`) nur als Rückfall. Servername: `NetworkManager.server_name` (Menüfeld oder `--name=`). Startmenü am PC: CLIENT, SERVER, SERVER + CLIENT (Server-Prozess immer offen fürs LAN).
 - **Late Join:** Der Server schickt Neuen den Stand (Farben, Skizzen, bei Projekten weitere Zustände) bei `peer_connected`.
 
 ## Spieler und Interface
 
-- `xr_player.tscn` ist die **einzige Quelle** für die Controller: `LeftHand` und `RightHand` mit `ControllerMesh` (Stab, 12° geneigt), `Hud` (Label3D, Skript `hand_hud.gd`) und darunter `Warning` (rote Zeile). Lage, Drehung, Größe und Blindtext stellt man im 3D-Editor ein, zur Laufzeit ersetzt das Skript nur den Text.
-- `hand_hud.gd`: `set_entry(key, text)` für Zeilen (Reihenfolge des ersten Setzens), `set_warning(text)` für die rote Zeile. `xr_player.set_hud_entry()` schreibt in beide Hände.
+- `xr_player.tscn` ist die **einzige Quelle** für die Controller: `LeftHand` und `RightHand` mit `ControllerMesh` (Stab, 12° geneigt) und `Hud` (Node3D, Skript `hand_hud.gd`, rechte Hand mit `grow_left`). Lage und Drehung stellt man im 3D-Editor ein, das Skript (`@tool`) baut Linie, Rahmen und Felder auch im Editor auf (Beispieldaten).
+- `hand_hud.gd`: festes Zeichenraster (41 × 15), ein Label3D je Rahmenstück und je Feld. Display mit 2 Zeilen (Warnungen, Hinweise, Meldungen 4 s), Indikatoren, Haltebalken, 4 Server-Slots, Aufklappen per Winkel zum Kopf. `xr_player` reicht `set_hud_field()`, `hud_log()`, `set_hud_warning()`, `set_hud_note()`, `set_hud_status()` an beide Hände weiter. Details: [plan_controller_hud.md](plan_controller_hud.md).
 - **Super Jump** (`jump_boost.gd`, `xr_player.gd`): Freischalten per Long-Press auf der Sprungtaste (Standard X/A, Setting `jump/button`, `jump/hold_s`), ausgelöst nur körperlich (Hocke, Hochspringen). Verlauf wie ein Wurf, Setting `jump/height_m`, `rise_s`, `glide_s`. Rote Warnung am Controller, solange er an ist.
 - **Y/B (`by_touch`):** kurz antippen = neue Spielerfarbe (`NetworkManager.request_random_color()`, ausgelöst beim Loslassen), lange halten (Zeit wie `jump/hold_s`, Balken `#`) = nächster Server der Liste. HUD-Zeile "Server (hold Y/B to select)" an beiden Händen, aktueller Server mit `*`.
 - **Passthrough** (`xr_player.gd`, Grip lange halten): schaltet `environment_blend_mode` auf Alpha-Blend (sonst Additiv), `transparent_bg` und setzt alle `WorldEnvironment` auf Clear Color (neue Szenen werden alle 0,5 s nachgezogen). **Bei aktivem Passthrough ist der Super Jump gesperrt** (HUD "SUPER JUMP blocked", keine Warnung, `_detect_jump` bricht ab). Braucht `xr/openxr/extensions/htc/passthrough=true` im Projekt, sonst meldet das HUD "not supported" mit der Liste der Modi. Test, auf der Brille noch zu prüfen. Der Grip löscht mit `modul_sketch` auch den berührten Strich.
@@ -70,7 +70,7 @@ Das Datenkanal-Modul (`modul_data_channel`) liegt noch im Projekt Spatial Insigh
 
 ## Settings
 
-Unter *Project Settings → Situs Core* (Details im README): `network/server_ip`, `network/discovery`, `room/width_m`, `length_m`, `rotation_deg`, `jump/*` (`enabled`, `height_m`, `rise_s`, `glide_s`, `button`, `requires_activation`, `hold_s`, `show_button_names`), `standalone/label`, `sketch/max_points`, `modules/<name>`. Lesen über `SitusSettings` (`core/situs_settings.gd`).
+Unter *Project Settings → Situs Core* (Details im README): `network/server_ip`, `network/discovery`, `room/width_m`, `length_m`, `rotation_deg`, `jump/*` (`enabled`, `height_m`, `rise_s`, `glide_s`, `button`, `requires_activation`, `hold_s`, `show_button_names`), `standalone/enabled`, `standalone/label`, `sketch/max_points`, `modules/<name>`. Lesen über `SitusSettings` (`core/situs_settings.gd`).
 
 ## Szenen-Hooks
 

@@ -4,6 +4,13 @@ Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/). Versionen 
 
 ## [Unreleased]
 
+### Controller-Interface neu (2026-12-11)
+- `player/hand_hud.gd` neu (`@tool`): reiner Text auf festem Zeichenraster (41 × 15, monospaced) mit Rahmen aus Box-Drawing-Zeichen. Felder: FPS, Display (2 Zeilen wie eine Konsole: Warnungen rot, Hinweise, Meldungen 4 s), Status, magic, COLOR (Farbfläche), BRUSH (nur mit `modul_sketch`), SUPER JUMP und PASSTHRU (Indikator blau/grau), 4 Server-Slots (aktueller fett und blau). Tastenhinweise werden beim Halten zum Haltebalken. Plan und Layout: `docs/plan_controller_hud.md`.
+- Hellgraue Linie entlang des Stabs, das Panel klappt in 0,5 s seitlich auf, sobald es zum Kopf zeigt (Winkel 35°/55°, rechte Hand gespiegelt). Im Editor aufgeklappt mit Beispieldaten (`preview_open`, `preview_sample`).
+- `xr_player.tscn`: `Hud` je Hand ist jetzt ein `Node3D` mit `hand_hud.gd`, `Warning` entfällt.
+- `xr_player.gd`: neue API `set_hud_field()`, `hud_log()`, `set_hud_warning()`, `set_hud_note()`, `set_hud_status()`. `set_hud_entry()` bleibt als Brücke. `modul_sketch` setzt `brush` über `set_hud_field()`.
+- Setting `situs_core/standalone/enabled` (Standard aus): Trigger (Brille) und Q/E (PC) starten den Standalone-Modus nur noch damit.
+
 ### Passthrough sperrt Super Jump (2026-12-09)
 - Bei aktivem Passthrough erkennt `xr_player.gd` keinen Sprung (Hocke, Hochspringen), das HUD zeigt "SUPER JUMP blocked" und die rote Warnung entfällt.
 
